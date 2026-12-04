@@ -1,10 +1,12 @@
 // Micro Centre UK — Full Satire / Parody Interactive Logic
 
-// Remote 1B Chatbot Endpoint (Cloudflare Tunnel / reverse proxy on your hosting PC)
-const KEV_API_URL =
+// Remote 1B Chatbot & Shared Counter Backend (Cloudflare Tunnel / reverse proxy on your hosting PC)
+const KEV_API_BASE =
   window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
-    ? "http://localhost:3100/api/chat"
-    : "https://kev-api.microcenter.uk/api/chat";
+    ? "http://localhost:3100"
+    : "https://kev-api.microcenter.uk";
+const KEV_API_URL = `${KEV_API_BASE}/api/chat`;
+const TEARS_API_URL = `${KEV_API_BASE}/api/tears`;
 
 const STORES = {
   cambridge: "Swim time: ~412 hours (bring armbands)",
@@ -470,9 +472,45 @@ const kevSendBtn = document.getElementById("kev-send-btn");
 const spinWheelBtn = document.getElementById("spin-wheel-btn");
 const wheelDisplayEl = document.getElementById("wheel-display");
 
-function addTear() {
-  tears += 1;
+let tearMutationsInFlight = 0;
+
+function renderTears() {
   tearsCountEl.textContent = tears.toLocaleString("en-GB");
+}
+
+async function syncTearsFromServer() {
+  if (tearMutationsInFlight > 0) return;
+  try {
+    const res = await fetch(TEARS_API_URL, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (tearMutationsInFlight === 0 && typeof data?.tears === "number" && Number.isFinite(data.tears)) {
+      tears = Math.floor(data.tears);
+      renderTears();
+    }
+  } catch {
+    // Silent fallback when backend is offline
+  }
+}
+
+async function addTear() {
+  tears += 1;
+  renderTears();
+  tearMutationsInFlight += 1;
+  try {
+    const res = await fetch(TEARS_API_URL, { method: "POST" });
+    if (res.ok) {
+      const data = await res.json();
+      if (typeof data?.tears === "number" && Number.isFinite(data.tears)) {
+        tears = Math.floor(data.tears);
+        renderTears();
+      }
+    }
+  } catch {
+    // Silent fallback when backend is offline
+  } finally {
+    tearMutationsInFlight = Math.max(0, tearMutationsInFlight - 1);
+  }
 }
 
 function updateCountdown() {
@@ -750,5 +788,12 @@ simActionsEl.addEventListener("click", (e) => {
 // Init
 renderProducts();
 updateBuilder();
+syncTearsFromServer();
 setInterval(updateCountdown, 1000);
 setInterval(rotateTicker, 6000);
+setInterval(() => {
+  if (document.visibilityState === "visible") syncTearsFromServer();
+}, 15000);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") syncTearsFromServer();
+});

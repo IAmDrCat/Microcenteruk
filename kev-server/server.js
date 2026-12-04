@@ -3,6 +3,8 @@
 // Features silent rate limits, global concurrency/daily caps, and silent abuse/injection shadow-banning.
 
 const http = require("node:http");
+const fs = require("node:fs");
+const path = require("node:path");
 
 const PORT = Number(process.env.PORT || 3100);
 const OLLAMA_URL = process.env.OLLAMA_URL || "http://127.0.0.1:11434/api/chat";
@@ -26,6 +28,10 @@ const IP_LIMIT_PER_HOUR = 25;
 const IP_LIMIT_PER_DAY = 60;
 const SHADOW_BAN_MS = 30 * 60 * 1000;
 const LLM_TIMEOUT_MS = 12000;
+const TEARS_FILE = path.join(__dirname, "tears.json");
+const INITIAL_TEARS = 14209;
+const TEAR_LIMIT_PER_MIN = 15;
+const TEAR_LIMIT_PER_HOUR = 80;
 
 const KEV_SYSTEM_PROMPT = `You are Kev, a slightly dim, deadpan British warehouse worker at the fictional "Micro Centre UK" in Milton Keynes.
 Rules:
@@ -62,6 +68,30 @@ const ipState = new Map();
 let activeLlmCalls = 0;
 let globalDayKey = new Date().toISOString().slice(0, 10);
 let globalDayCount = 0;
+let totalTears = loadTears();
+
+function loadTears() {
+  try {
+    const raw = fs.readFileSync(TEARS_FILE, "utf8");
+    const parsed = JSON.parse(raw);
+    if (typeof parsed?.tears === "number" && Number.isFinite(parsed.tears) && parsed.tears >= INITIAL_TEARS) {
+      return Math.floor(parsed.tears);
+    }
+  } catch {
+    // File does not exist yet on first run
+  }
+  return INITIAL_TEARS;
+}
+
+function saveTears() {
+  try {
+    const tmp = TEARS_FILE + ".tmp";
+    fs.writeFileSync(tmp, JSON.stringify({ tears: totalTears }), "utf8");
+    fs.renameSync(tmp, TEARS_FILE);
+  } catch {
+    // Non-fatal if disk write temporarily fails
+  }
+}
 
 function pickCanned() {
   return SILENT_CANNED_REPLIES[Math.floor(Math.random() * SILENT_CANNED_REPLIES.length)];
@@ -78,10 +108,11 @@ function getClientIp(req) {
 function getIpRecord(ip, now) {
   let rec = ipState.get(ip);
   if (!rec) {
-    rec = { hits: [], strikes: 0, shadowUntil: 0, lastMsg: "", repeats: 0 };
+    rec = { hits: [], tearHits: [], strikes: 0, shadowUntil: 0, lastMsg: "", repeats: 0 };
     ipState.set(ip, rec);
   }
   rec.hits = rec.hits.filter((t) => now - t < 24 * 60 * 60 * 1000);
+  rec.tearHits = (rec.tearHits || []).filter((t) => now - t < 60 * 60 * 1000);
   return rec;
 }
 
@@ -90,11 +121,38 @@ setInterval(() => {
   const now = Date.now();
   for (const [ip, rec] of ipState.entries()) {
     rec.hits = rec.hits.filter((t) => now - t < 24 * 60 * 60 * 1000);
-    if (rec.hits.length === 0 && rec.shadowUntil < now) {
+    rec.tearHits = (rec.tearHits || []).filter((t) => now - t < 60 * 60 * 1000);
+    if (rec.hits.length === 0 && rec.tearHits.length === 0 && rec.shadowUntil < now) {
       ipState.delete(ip);
     }
   }
 }, 15 * 60 * 1000).unref();
+
+function tryIncrementTear(req) {
+  const origin = req.headers.origin;
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    return totalTears;
+  }
+  const now = Date.now();
+  const ip = getClientIp(req);
+  const rec = getIpRecord(ip, now);
+
+  if (rec.shadowUntil > now) {
+    return totalTears;
+  }
+
+  const lastMin = rec.tearHits.filter((t) => now - t < 60 * 1000).length;
+  const lastHour = rec.tearHits.length;
+  if (lastMin >= TEAR_LIMIT_PER_MIN || lastHour >= TEAR_LIMIT_PER_HOUR) {
+    // Silent cap: return current value without incrementing
+    return totalTears;
+  }
+
+  rec.tearHits.push(now);
+  totalTears += 1;
+  saveTears();
+  return totalTears;
+}
 
 function setCorsHeaders(req, res) {
   const origin = req.headers.origin;
@@ -107,7 +165,10 @@ function setCorsHeaders(req, res) {
 }
 
 function sendJson(res, statusCode, data) {
-  res.writeHead(statusCode, { "Content-Type": "application/json; charset=utf-8" });
+  res.writeHead(statusCode, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store"
+  });
   res.end(JSON.stringify(data));
 }
 
@@ -268,12 +329,25 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (req.method === "GET" && req.url === "/health") {
-    sendJson(res, 200, { ok: true, model: OLLAMA_MODEL });
+  const reqPath = (req.url || "/").split("?")[0];
+
+  if (req.method === "GET" && reqPath === "/health") {
+    sendJson(res, 200, { ok: true, model: OLLAMA_MODEL, tears: totalTears });
     return;
   }
 
-  if (req.method === "POST" && req.url === "/api/chat") {
+  if (req.method === "GET" && reqPath === "/api/tears") {
+    sendJson(res, 200, { tears: totalTears });
+    return;
+  }
+
+  if (req.method === "POST" && reqPath === "/api/tears") {
+    const updated = tryIncrementTear(req);
+    sendJson(res, 200, { tears: updated });
+    return;
+  }
+
+  if (req.method === "POST" && reqPath === "/api/chat") {
     try {
       const raw = await readBody(req);
       let body;
