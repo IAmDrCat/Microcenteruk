@@ -1,4 +1,4 @@
-// Micro Centre UK — Satire / Parody Interactive Logic
+// Micro Centre UK — Doubled Satire / Parody Interactive Logic
 
 const STORES = {
   cambridge: "Swim time: ~412 hours (bring armbands)",
@@ -62,6 +62,32 @@ const ICONS = {
       <circle cx="72" cy="50" r="22" fill="#343a40" stroke="#6c757d" stroke-width="2"/>
       <circle cx="72" cy="50" r="6" fill="#ffd100"/>
       <rect x="102" y="28" width="16" height="44" fill="#cc1417"/>
+    </svg>`,
+  can: `
+    <svg viewBox="0 0 160 100" aria-hidden="true">
+      <rect x="58" y="16" width="44" height="68" rx="6" fill="#005599" stroke="#111" stroke-width="2"/>
+      <rect x="58" y="34" width="44" height="28" fill="#ffd100"/>
+      <text x="80" y="52" font-size="10" font-weight="bold" text-anchor="middle" fill="#cc1417">BAWLS</text>
+    </svg>`,
+  cpu: `
+    <svg viewBox="0 0 160 100" aria-hidden="true">
+      <rect x="46" y="18" width="68" height="64" fill="#1c7ed6" stroke="#111" stroke-width="2"/>
+      <rect x="60" y="30" width="40" height="40" fill="#adb5bd" stroke="#212529"/>
+      <text x="80" y="54" font-size="10" font-weight="bold" text-anchor="middle" fill="#111">14900K</text>
+    </svg>`,
+  mobo: `
+    <svg viewBox="0 0 160 100" aria-hidden="true">
+      <rect x="42" y="10" width="76" height="80" fill="#1e2226" stroke="#000" stroke-width="2"/>
+      <rect x="52" y="18" width="14" height="34" fill="#495057"/>
+      <rect x="72" y="24" width="22" height="22" fill="#adb5bd" stroke="#fff"/>
+      <rect x="54" y="64" width="46" height="5" fill="#ffd100"/>
+      <rect x="54" y="74" width="46" height="5" fill="#6c757d"/>
+    </svg>`,
+  pi: `
+    <svg viewBox="0 0 160 100" aria-hidden="true">
+      <rect x="38" y="24" width="84" height="52" rx="3" fill="#146c2e" stroke="#0b3d19" stroke-width="2"/>
+      <rect x="66" y="38" width="22" height="22" fill="#adb5bd" stroke="#212529"/>
+      <rect x="44" y="28" width="42" height="6" fill="#ffd100"/>
     </svg>`
 };
 
@@ -79,6 +105,7 @@ const PARODY_ITEMS = [
     ],
     note: "Available exclusively in-store in 19 US states. Not available in Basingstoke.",
     price: "£320.00*",
+    numPrice: 320,
     priceSub: "*Plus £540 return flight to Newark",
     btnText: "Add to Unrealistic Wishlist",
     reaction: "Added to your hopes and dreams. (0% chance of shipping.)"
@@ -96,13 +123,14 @@ const PARODY_ITEMS = [
     ],
     note: "Currently being guarded by a bloke named Kev in Milton Keynes.",
     price: "£1,999.99",
+    numPrice: 1999.99,
     priceSub: "Or 14 months of London rent",
     btnText: "Stare at Price & Sigh",
     reaction: "You stared at it. Your bank account sighed back."
   },
   {
     id: "usb",
-    category: "misc",
+    category: "clearance",
     ribbon: "FREE*",
     icon: "usb",
     title: "The Legendary Free 128GB Flash Drive",
@@ -113,13 +141,14 @@ const PARODY_ITEMS = [
     ],
     note: "Americans get one of these every Tuesday. Brits get nothing.",
     price: "£0.00",
+    numPrice: 0,
     priceSub: "Emotional cost: immeasurable",
     btnText: "Claim Imaginary Coupon",
     reaction: "Coupon printed! Please present it to the void."
   },
   {
     id: "psu",
-    category: "misc",
+    category: "uk",
     ribbon: "BS 1363",
     icon: "kettle",
     title: "850W PSU (With Genuine British Kettle Lead)",
@@ -130,6 +159,7 @@ const PARODY_ITEMS = [
     ],
     note: "Our one competitive advantage over US power outlets.",
     price: "£89.99",
+    numPrice: 89.99,
     priceSub: "Kettle not included",
     btnText: "Respect the 3-Pin Plug",
     reaction: "Patriotism +10. Still no Micro Center though."
@@ -147,13 +177,14 @@ const PARODY_ITEMS = [
     ],
     note: "Honestly just buy this from somewhere real, it's great.",
     price: "£29.99",
+    numPrice: 29.99,
     priceSub: "No joke, this one's actually good",
     btnText: "Nod Approvingly",
     reaction: "You nodded approvingly at a heatsink."
   },
   {
     id: "cable",
-    category: "misc",
+    category: "clearance",
     ribbon: "YELLOW STICKER",
     icon: "cable",
     title: "5-Metre DisplayPort Cable (Slightly Sticky)",
@@ -164,9 +195,118 @@ const PARODY_ITEMS = [
     ],
     note: "Reduced to clear. No refunds. No eye contact at checkout.",
     price: "£2.50",
+    numPrice: 2.5,
     priceSub: "Was £14.99 in 2014",
     btnText: "Put Back in Clearance Bin",
     reaction: "Smart choice. Your hands feel slightly sticky just reading it."
+  },
+  {
+    id: "bawls",
+    category: "clearance",
+    ribbon: "WARM",
+    icon: "can",
+    title: "Bawls Guarana Energy Drink (1 Can, Room Temp)",
+    specs: [
+      "Placed at eye level in the checkout maze",
+      "Tastes like blue",
+      "Best before: March 2023"
+    ],
+    note: "The true reason anyone leaves Micro Center £80 over budget.",
+    price: "£4.99",
+    numPrice: 4.99,
+    priceSub: "Sugar tax included",
+    btnText: "Impulse Buy",
+    reaction: "You impulse-bought a warm energy drink. Peak retail."
+  },
+  {
+    id: "14900k",
+    category: "bundles",
+    ribbon: "TOASTY",
+    icon: "cpu",
+    title: "Intel Core i9-14900K (Pre-Degraded)",
+    specs: [
+      "Draws 320W while idling in Notepad",
+      "Great for drying damp socks in winter",
+      "Microcode update applied in spirit"
+    ],
+    note: "Pairs wonderfully with a 360mm radiator and prayers.",
+    price: "£399.99",
+    numPrice: 399.99,
+    priceSub: "Winter heating subsidy ineligible",
+    btnText: "Check Socket Temp",
+    reaction: "It's 99°C just sitting on the shelf."
+  },
+  {
+    id: "z790",
+    category: "clearance",
+    ribbon: "AS-IS",
+    icon: "mobo",
+    title: "ASUS ROG Strix Z790 (Only 2 Bent Pins)",
+    specs: [
+      "Missing I/O shield, box, and dignity",
+      "Probably ground pins anyway",
+      "Smells faintly of Monster Energy"
+    ],
+    note: "Open box clearance. Please do not cry at the returns desk.",
+    price: "£112.49",
+    numPrice: 112.49,
+    priceSub: "Sold strictly as seen",
+    btnText: "Gamble on the Pins",
+    reaction: "Spoiler: they were memory channel pins."
+  },
+  {
+    id: "pi5",
+    category: "uk",
+    ribbon: "MADE IN WALES",
+    icon: "pi",
+    title: "Raspberry Pi 5 8GB (Pencoed's Finest)",
+    specs: [
+      "The one piece of silicon we actually build here",
+      "Limit 1 per customer, 0 per scalper",
+      "Runs Pi-hole and mild regret"
+    ],
+    note: "Proudly manufactured in South Wales. Take that, Ohio.",
+    price: "£74.99",
+    numPrice: 74.99,
+    priceSub: "Actually ships to UK postcodes",
+    btnText: "Salute Wales",
+    reaction: "Cymru am byth! (Still need a GPU though.)"
+  },
+  {
+    id: "sata",
+    category: "clearance",
+    ribbon: "LOOSE",
+    icon: "cable",
+    title: "24-Pack of Red SATA III Cables",
+    specs: [
+      "Harvested from 24 separate customer builds",
+      "Nobody uses 2.5-inch drives anymore",
+      "Great for tying up tomato plants"
+    ],
+    note: "Found in a cardboard box under till 4.",
+    price: "£1.99",
+    numPrice: 1.99,
+    priceSub: "8p per cable",
+    btnText: "Take One Anyway",
+    reaction: "You now own 24 red SATA cables you will never plug in."
+  },
+  {
+    id: "rtx4060",
+    category: "gpus",
+    ribbon: "8GB VRAM",
+    icon: "gpu",
+    title: "RTX 4060 8GB (Pre-Built Pull, Carrier Bag Edition)",
+    specs: [
+      "Wrapped in an ASDA Bag for Life",
+      "Zero warranty, 100% vibes",
+      "Still £279 somehow"
+    ],
+    note: "Pulled from an office PC that was briefly used for crypto.",
+    price: "£279.99",
+    numPrice: 279.99,
+    priceSub: "Carrier bag: +30p",
+    btnText: "Inspect ASDA Bag",
+    reaction: "The bag has a hole in it, much like 8GB VRAM at 1440p."
   }
 ];
 
@@ -175,26 +315,29 @@ const SIM_STEPS = {
     text: "You arrive at Slough Trading Estate at 6:15 AM in horizontal drizzle. There is no Micro Center—only a Screwfix, a Greggs, and three other lads in hoodies looking confused.",
     actions: [
       { label: "Ask the Greggs staff about Ryzen bundles", step: "greggs" },
+      { label: "Peek inside the Screwfix just in case", step: "screwfix" },
       { label: "Accept reality and go home", step: "home" }
     ]
   },
   stay: {
-    text: "You stay in bed, order a slightly worse CPU from a UK retailer for £95 more, and enjoy a hot cup of tea. Honestly, you won.",
-    actions: [
-      { label: "Play Again", step: "reset" }
-    ]
+    text: "Ending 1/4 (The Sensible Ending): You stay in bed, order a slightly worse CPU from a UK retailer for £95 more, and enjoy a hot cup of tea. Honestly, you won.",
+    ending: "stay",
+    actions: [{ label: "Play Again", step: "reset" }]
   },
   greggs: {
-    text: "The Greggs employee hands you a lukewarm sausage roll and says 'Best I can do is £1.25.' You eat it in your Corsa and drive home.",
-    actions: [
-      { label: "Play Again", step: "reset" }
-    ]
+    text: "Ending 2/4 (The Pastry Ending): The Greggs employee hands you a lukewarm sausage roll and says 'Best I can do is £1.25.' You eat it in your Corsa and drive home.",
+    ending: "greggs",
+    actions: [{ label: "Play Again", step: "reset" }]
+  },
+  screwfix: {
+    text: "Ending 3/4 (The DIY Ending): Screwfix doesn't sell graphics cards, so you buy a 4-pack of rawlplugs and some duct tape just to feel something.",
+    ending: "screwfix",
+    actions: [{ label: "Play Again", step: "reset" }]
   },
   home: {
-    text: "You drive home along the M4, £18 poorer in petrol, with zero computer parts. Truly, the authentic UK PC building experience.",
-    actions: [
-      { label: "Play Again", step: "reset" }
-    ]
+    text: "Ending 4/4 (The M4 Ending): You drive home along the M4, £18 poorer in petrol, with zero computer parts. Truly, the authentic UK PC building experience.",
+    ending: "home",
+    actions: [{ label: "Play Again", step: "reset" }]
   },
   reset: {
     text: "You wake up at 5:30 AM in Swindon. Rumour has it a single lorry full of cheap Ryzen bundles has spawned in an industrial estate. What do you do?",
@@ -209,7 +352,10 @@ const SIM_STEPS = {
 let tears = 14209;
 let currentCategory = "all";
 let currentSearch = "";
+let currentSort = "featured";
 let excuseIdx = 0;
+let countdownSec = 86399;
+const foundEndings = new Set();
 
 // DOM
 const storeSelect = document.getElementById("store-select");
@@ -223,18 +369,53 @@ const productGrid = document.getElementById("product-grid");
 const resultCountEl = document.getElementById("result-count");
 const catalogHeadingEl = document.getElementById("catalog-heading");
 const searchInput = document.getElementById("search-input");
+const sortSelect = document.getElementById("sort-select");
 const navTabs = document.querySelectorAll(".nav-tab");
 const simTextEl = document.getElementById("sim-text");
 const simActionsEl = document.getElementById("sim-actions");
+const simEndingsEl = document.getElementById("sim-endings");
+const countdownEl = document.getElementById("countdown-timer");
+const calcCpu = document.getElementById("calc-cpu");
+const calcGpu = document.getElementById("calc-gpu");
+const calcCase = document.getElementById("calc-case");
+const builderResultEl = document.getElementById("builder-result");
 
 function addTear() {
   tears += 1;
   tearsCountEl.textContent = tears.toLocaleString("en-GB");
 }
 
+function updateCountdown() {
+  countdownSec = countdownSec > 0 ? countdownSec - 1 : 86399;
+  const h = String(Math.floor(countdownSec / 3600)).padStart(2, "0");
+  const m = String(Math.floor((countdownSec % 3600) / 60)).padStart(2, "0");
+  const s = String(countdownSec % 60).padStart(2, "0");
+  countdownEl.textContent = `73y 11m 29d ${h}:${m}:${s}`;
+}
+
+function updateBuilder() {
+  const [cpuUs, cpuUk] = calcCpu.value.split(",").map(Number);
+  const [gpuUs, gpuUk] = calcGpu.value.split(",").map(Number);
+  const [caseUs, caseUk] = calcCase.value.split(",").map(Number);
+
+  const totalUsUsd = cpuUs + gpuUs + caseUs;
+  const totalUsGbp = Math.round(totalUsUsd * 0.79);
+  const totalUk = cpuUk + gpuUk + caseUk;
+  const diff = totalUk - totalUsGbp;
+  const greggs = Math.max(1, Math.round(diff / 1.25));
+
+  builderResultEl.innerHTML = `
+    <div class="builder-row"><span>US Micro Center Total:</span><strong>$${totalUsUsd.toLocaleString("en-US")} (~£${totalUsGbp})</strong></div>
+    <div class="builder-row"><span>UK Retailer Total (inc. VAT &amp; Sadness):</span><strong>£${totalUk.toLocaleString("en-GB")}</strong></div>
+    <div class="builder-diff">
+      <strong>Island Tax Penalty:</strong> £${diff} extra — equivalent to <strong>${greggs} Greggs sausage rolls</strong>.
+    </div>
+  `;
+}
+
 function renderProducts() {
   const q = currentSearch.trim().toLowerCase();
-  const filtered = PARODY_ITEMS.filter((item) => {
+  let filtered = PARODY_ITEMS.filter((item) => {
     const matchCat = currentCategory === "all" || item.category === currentCategory;
     const matchQ =
       !q ||
@@ -243,6 +424,12 @@ function renderProducts() {
       item.specs.some((s) => s.toLowerCase().includes(q));
     return matchCat && matchQ;
   });
+
+  if (currentSort === "price-asc") {
+    filtered = [...filtered].sort((a, b) => a.numPrice - b.numPrice);
+  } else if (currentSort === "price-desc") {
+    filtered = [...filtered].sort((a, b) => b.numPrice - a.numPrice);
+  }
 
   resultCountEl.textContent = `Showing ${filtered.length} disappointment${filtered.length === 1 ? "" : "s"}`;
 
@@ -280,9 +467,7 @@ storeSelect.addEventListener("change", (e) => {
   storeHoursEl.textContent = STORES[e.target.value];
 });
 
-shedTearBtn.addEventListener("click", () => {
-  addTear();
-});
+shedTearBtn.addEventListener("click", addTear);
 
 checkOpenBtn.addEventListener("click", () => {
   heroAnswerEl.hidden = false;
@@ -311,6 +496,11 @@ searchInput.addEventListener("input", () => {
   renderProducts();
 });
 
+sortSelect.addEventListener("change", (e) => {
+  currentSort = e.target.value;
+  renderProducts();
+});
+
 productGrid.addEventListener("click", (e) => {
   const btn = e.target.closest(".card-btn");
   if (!btn) return;
@@ -327,6 +517,10 @@ simActionsEl.addEventListener("click", (e) => {
   if (!btn) return;
   const next = SIM_STEPS[btn.dataset.step];
   if (!next) return;
+  if (next.ending) {
+    foundEndings.add(next.ending);
+    simEndingsEl.textContent = `ENDINGS FOUND: ${foundEndings.size} / 4`;
+  }
   simTextEl.textContent = next.text;
   simActionsEl.innerHTML = next.actions
     .map(
@@ -336,5 +530,9 @@ simActionsEl.addEventListener("click", (e) => {
     .join("");
 });
 
+[calcCpu, calcGpu, calcCase].forEach((el) => el.addEventListener("change", updateBuilder));
+
 // Init
 renderProducts();
+updateBuilder();
+setInterval(updateCountdown, 1000);

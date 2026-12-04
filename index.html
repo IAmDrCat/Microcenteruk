@@ -20,7 +20,7 @@
           <option value="tustin">Tustin, CA (5,438 miles away)</option>
           <option value="slough">Slough, UK (Does Not Exist)</option>
         </select>
-        <span class="store-hours" id="store-hours">Swim time: ~412 hours</span>
+        <span class="store-hours" id="store-hours">Swim time: ~412 hours (bring armbands)</span>
       </div>
       <div class="utility-right">
         <a href="https://discord.gg/boykisser" target="_blank" rel="noopener noreferrer" class="utility-discord">Discord: discord.gg/boykisser</a>
@@ -50,19 +50,25 @@
   <!-- Primary Navigation -->
   <nav class="main-nav" aria-label="Parody Sections">
     <div class="container nav-inner">
-      <button type="button" class="nav-tab active" data-category="all">Deals You Can't Have</button>
+      <button type="button" class="nav-tab active" data-category="all">All Disappointments</button>
       <button type="button" class="nav-tab" data-category="bundles">US-Only Bundles</button>
       <button type="button" class="nav-tab" data-category="gpus">Imaginary GPUs</button>
-      <button type="button" class="nav-tab" data-category="misc">Weird Clearance</button>
-      <a href="#simulator" class="nav-link-special">In-Store Experience Simulator</a>
-      <a href="#locations" class="nav-link-right">Rejected UK Locations</a>
+      <button type="button" class="nav-tab" data-category="clearance">Dodgy Clearance</button>
+      <button type="button" class="nav-tab" data-category="uk">British Exclusives</button>
+      <a href="#pc-builder" class="nav-link-special">UK Price Calculator</a>
+      <a href="#simulator" class="nav-link-right">Trip Simulator</a>
     </div>
   </nav>
 
   <!-- Clear Parody Banner -->
   <div class="notice-strip">
-    <div class="container">
-      <strong>PARODY NOTICE:</strong> This is a joke website. We do not sell computer parts, we do not take payments, and there is still no Micro Center in the UK. If you are looking for a real shop, try Currys and weep.
+    <div class="container notice-flex">
+      <div>
+        <strong>PARODY NOTICE:</strong> This is a joke website. We do not sell computer parts, we do not take payments, and there is still no Micro Center in the UK.
+      </div>
+      <div class="countdown-box">
+        Next UK Store Opening In: <strong id="countdown-timer">73y 11m 29d 23:59:59</strong>
+      </div>
     </div>
   </div>
 
@@ -98,10 +104,15 @@
     <!-- Catalog Toolbar -->
     <section class="catalog-toolbar" aria-label="Catalog Filter">
       <div class="toolbar-left">
-        <h2 id="catalog-heading">Deals You Cannot Buy</h2>
-        <span class="result-count" id="result-count">Showing 6 disappointments</span>
+        <h2 id="catalog-heading">All Disappointments</h2>
+        <span class="result-count" id="result-count">Showing 12 disappointments</span>
       </div>
       <div class="toolbar-right">
+        <select id="sort-select" aria-label="Sort parody items">
+          <option value="featured">Sort: Manager's Whim</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
         <input type="search" id="search-input" placeholder="Search for hope..." aria-label="Filter parody items">
       </div>
     </section>
@@ -111,11 +122,49 @@
       <!-- Populated by app.js -->
     </section>
 
+    <!-- UK vs US PC Builder -->
+    <section class="builder-section" id="pc-builder">
+      <div class="section-header-bar">
+        <h2>Build a PC (Then Cry at the UK Island Tax)</h2>
+        <span class="section-tag">PAIN CALCULATOR</span>
+      </div>
+      <div class="builder-grid">
+        <div class="builder-controls">
+          <label>
+            <strong>1. Processor:</strong>
+            <select id="calc-cpu">
+              <option value="320,449">AMD Ryzen 7 9800X3D Bundle ($320 US / £449 UK)</option>
+              <option value="220,339">AMD Ryzen 5 7600X3D Bundle ($220 US / £339 UK)</option>
+              <option value="399,569">Intel Core i9-14900K (Pre-Toasted) ($399 US / £569 UK)</option>
+            </select>
+          </label>
+          <label>
+            <strong>2. Graphics Card:</strong>
+            <select id="calc-gpu">
+              <option value="1999,1999">RTX 5090 Founders Edition ($1,999 US / £1,999 UK)</option>
+              <option value="549,589">RTX 5070 ($549 US / £589 UK)</option>
+              <option value="299,319">RX 7600 XT ($299 US / £319 UK)</option>
+            </select>
+          </label>
+          <label>
+            <strong>3. Case &amp; Cooling:</strong>
+            <select id="calc-case">
+              <option value="85,115">Lancool 216 + Peerless Assassin ($85 US / £115 UK)</option>
+              <option value="140,189">Fractal North (Oak) ($140 US / £189 UK)</option>
+            </select>
+          </label>
+        </div>
+        <div class="builder-result" id="builder-result">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive In-Store Simulator -->
     <section class="simulator-section" id="simulator">
       <div class="section-header-bar">
         <h2>The Authentic Micro Center Trip Simulator (UK Edition)</h2>
-        <span class="section-tag">TEXT ADVENTURE</span>
+        <span class="section-tag" id="sim-endings">ENDINGS FOUND: 0 / 4</span>
       </div>
       <div class="sim-body">
         <p id="sim-text">You wake up at 5:30 AM in Swindon. Rumour has it a single lorry full of cheap Ryzen bundles has spawned in an industrial estate. What do you do?</p>
@@ -168,6 +217,31 @@
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <!-- Fake Customer Reviews -->
+    <section class="reviews-section" id="reviews">
+      <div class="section-header-bar">
+        <h2>Verified Non-Customer Reviews</h2>
+        <span class="section-tag">0% VERIFIED PURCHASES</span>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Drove 3 hours on the M25 to Slough, found out it's just a Screwfix, bought a &pound;1.25 sausage roll next door. 10/10."</p>
+          <span class="review-author">— Barry, 42, Reading</span>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9734;&#9734;&#9734;&#9734;</div>
+          <p>"Tried to order a &pound;320 Ryzen bundle online and the website told me to swim to Massachusetts."</p>
+          <span class="review-author">— Toby, 19, Leeds</span>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p>"Still using the country's only RTX 5090 Founders Edition as a coaster for my Sports Direct mug."</p>
+          <span class="review-author">— Kev (Warehousing), Milton Keynes</span>
+        </div>
+      </div>
     </section>
 
     <!-- FAQ -->
