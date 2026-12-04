@@ -364,7 +364,7 @@ a:hover {
   text-decoration: none;
 }
 
-@media (max-width: 1360px) {
+@media (max-width: 1080px) {
   .ad-rail {
     display: none;
   }
