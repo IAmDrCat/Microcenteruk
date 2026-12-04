@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /kev-server/
+
+Sitemap: https://microcenter.uk/sitemap.xml
