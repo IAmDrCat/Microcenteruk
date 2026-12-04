@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Micro Centre UK — Still Not Real (Parody)</title>
+  <meta name="description" content="A 100% fake parody site mourning the lack of Micro Center in the UK. Nothing is for sale. Do not enter your credit card.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Utility Bar -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span>Nearest Real Store:</span>
+        <select id="store-select" aria-label="Select Nearest Store">
+          <option value="cambridge">Cambridge, MA (3,274 miles away)</option>
+          <option value="yonkers">Yonkers, NY (3,440 miles away)</option>
+          <option value="tustin">Tustin, CA (5,438 miles away)</option>
+          <option value="slough">Slough, UK (Does Not Exist)</option>
+        </select>
+        <span class="store-hours" id="store-hours">Swim time: ~412 hours</span>
+      </div>
+      <div class="utility-right">
+        <a href="https://discord.gg/boykisser" target="_blank" rel="noopener noreferrer" class="utility-discord">Discord: discord.gg/boykisser</a>
+        <span class="parody-pill">SATIRE / PARODY SITE — NOTHING IS FOR SALE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Micro Centre UK Parody Home">
+        <span class="logo-main">MICRO<span class="logo-red">CENTRE</span><span class="logo-uk">.UK</span></span>
+        <span class="logo-sub">UNOFFICIAL PARODY &bull; ZERO STORES IN BRITAIN &bull; NOTHING FOR SALE</span>
+      </a>
+
+      <div class="header-stats">
+        <div class="tears-box">
+          <span>British Builders Currently Coping:</span>
+          <strong id="tears-count">14,209</strong>
+        </div>
+        <button type="button" class="btn-primary" id="shed-tear-btn">Shed a Single Tear</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Primary Navigation -->
+  <nav class="main-nav" aria-label="Parody Sections">
+    <div class="container nav-inner">
+      <button type="button" class="nav-tab active" data-category="all">Deals You Can't Have</button>
+      <button type="button" class="nav-tab" data-category="bundles">US-Only Bundles</button>
+      <button type="button" class="nav-tab" data-category="gpus">Imaginary GPUs</button>
+      <button type="button" class="nav-tab" data-category="misc">Weird Clearance</button>
+      <a href="#simulator" class="nav-link-special">In-Store Experience Simulator</a>
+      <a href="#locations" class="nav-link-right">Rejected UK Locations</a>
+    </div>
+  </nav>
+
+  <!-- Clear Parody Banner -->
+  <div class="notice-strip">
+    <div class="container">
+      <strong>PARODY NOTICE:</strong> This is a joke website. We do not sell computer parts, we do not take payments, and there is still no Micro Center in the UK. If you are looking for a real shop, try Currys and weep.
+    </div>
+  </div>
+
+  <main class="container main-content">
+
+    <!-- Hero -->
+    <section class="flyer-hero" aria-label="Satirical Hero">
+      <div class="flyer-left">
+        <div class="flyer-kicker">BREAKING NEWS &bull; EST. NEVER</div>
+        <h1>STILL NOT OPENING IN SLOUGH.</h1>
+        <p class="flyer-sub">
+          Every day, thousands of British PC builders look at r/buildapcsales, see an "In-Store Only" &pound;280 CPU + Motherboard + RAM bundle, and whisper <em>"innit"</em> into the rain.
+        </p>
+        <div class="flyer-cta-row">
+          <button type="button" class="btn-primary" id="check-open-btn">Check If We Opened Today</button>
+          <button type="button" class="btn-secondary" id="flight-calc-btn">Calculate Flight to Boston Store</button>
+        </div>
+        <div class="hero-answer" id="hero-answer" hidden></div>
+      </div>
+      <div class="flyer-right">
+        <div class="price-burst">
+          <span class="burst-label">TOTAL UK STORES</span>
+          <span class="burst-price">0</span>
+          <span class="burst-vat">DOWN FROM 0 LAST YEAR</span>
+        </div>
+        <div class="freebie-box">
+          <strong>FREE 128GB USB STICK!</strong><br>
+          Valid at any participating UK branch. (There are no participating UK branches.)
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Toolbar -->
+    <section class="catalog-toolbar" aria-label="Catalog Filter">
+      <div class="toolbar-left">
+        <h2 id="catalog-heading">Deals You Cannot Buy</h2>
+        <span class="result-count" id="result-count">Showing 6 disappointments</span>
+      </div>
+      <div class="toolbar-right">
+        <input type="search" id="search-input" placeholder="Search for hope..." aria-label="Filter parody items">
+      </div>
+    </section>
+
+    <!-- Parody Product Grid -->
+    <section class="product-grid" id="product-grid" aria-label="Parody Items">
+      <!-- Populated by app.js -->
+    </section>
+
+    <!-- Interactive In-Store Simulator -->
+    <section class="simulator-section" id="simulator">
+      <div class="section-header-bar">
+        <h2>The Authentic Micro Center Trip Simulator (UK Edition)</h2>
+        <span class="section-tag">TEXT ADVENTURE</span>
+      </div>
+      <div class="sim-body">
+        <p id="sim-text">You wake up at 5:30 AM in Swindon. Rumour has it a single lorry full of cheap Ryzen bundles has spawned in an industrial estate. What do you do?</p>
+        <div class="sim-actions" id="sim-actions">
+          <button type="button" class="btn-primary" data-step="drive">Drive to the Industrial Estate</button>
+          <button type="button" class="btn-secondary" data-step="stay">Stay in bed and pay UK MSRP</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rejected UK Locations -->
+    <section class="stores-section" id="locations">
+      <div class="section-header-bar">
+        <h2>Rejected UK Store Proposals</h2>
+        <span class="section-tag">PLANNING PERMISSION DENIED</span>
+      </div>
+      <table class="retail-table">
+        <thead>
+          <tr>
+            <th>Proposed Town</th>
+            <th>Proposed Site</th>
+            <th>Reason It Didn't Happen</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Slough</strong></td>
+            <td>Unit 4B, behind the Greggs</td>
+            <td>Greggs lobbied the council; feared customers would spend sausage roll money on thermal paste.</td>
+            <td><span class="status-badge status-closed">Rejected</span></td>
+          </tr>
+          <tr>
+            <td><strong>Milton Keynes</strong></td>
+            <td>Roundabout 17</td>
+            <td>Delivery lorries carrying RTX 5090s have been circling the roundabout since 2024.</td>
+            <td><span class="status-badge status-warn">Lost in Traffic</span></td>
+          </tr>
+          <tr>
+            <td><strong>Bude</strong></td>
+            <td>The Bude Sainsbury's Plastic Tunnel</td>
+            <td>Too humid. Every motherboard rusted before we could put a yellow sticker on it.</td>
+            <td><span class="status-badge status-closed">Too Damp</span></td>
+          </tr>
+          <tr>
+            <td><strong>London (Zone 1)</strong></td>
+            <td>A cupboard in Soho</td>
+            <td>Monthly rent was &pound;42,000, which exceeded the entire profit margin of 10,000 CPU bundles.</td>
+            <td><span class="status-badge status-closed">Too Expensive</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="section-header-bar">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Wait, is this a real shop?</h3>
+          <p>No! <strong>microcenter.uk</strong> is a parody site. Nothing can be bought, ordered, or reserved here, and we will never ask for your email, address, or payment details.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Why does the US get all the good bundles?</h3>
+          <p>Because they don't have to pay 20% VAT, they have massive retail parks the size of Rutland, and Micro Center enjoys watching British people suffer.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Can I buy this domain from you?</h3>
+          <p>Nice try, Micro Electronics, Inc. Open a branch in Birmingham first and we'll talk.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Where should I actually buy PC parts in the UK?</h3>
+          <p>Scan, Overclockers UK, Box, Ebuyer, or Amazon — just prepare to pay &pound;120 more than the Americans and get zero free USB sticks.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom-only">
+      <strong>microcenter.uk</strong> is an independent parody website and is not affiliated with Micro Electronics, Inc. (Micro Center).<br>
+      No products are sold here. No personal data is collected. Just vibes and mild envy. &bull; <a href="https://discord.gg/boykisser" target="_blank" rel="noopener noreferrer" class="footer-discord">Join the Discord (discord.gg/boykisser)</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
