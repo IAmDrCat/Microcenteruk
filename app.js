@@ -1,4 +1,4 @@
-// Micro Centre UK — Doubled Satire / Parody Interactive Logic
+// Micro Centre UK — Full Satire / Parody Interactive Logic
 
 const STORES = {
   cambridge: "Swim time: ~412 hours (bring armbands)",
@@ -12,6 +12,13 @@ const OPEN_EXCUSES = [
   "NO. The delivery lorry carrying our CPU bundles is still trapped on Roundabout 14 in Milton Keynes.",
   "NO. We tried to ship stock via Royal Mail and they left a 'Sorry We Missed You' card in the Atlantic Ocean.",
   "NO. Greggs filed an injunction after discovering our store smells slightly less like steak bakes."
+];
+
+const TICKER_MESSAGES = [
+  "SLOUGH: Still a Screwfix \u2022 MILTON KEYNES: Lorry still stuck on Roundabout 17 \u2022 BUDE TUNNEL: Closed due to aggressive seagulls",
+  "ALERT: An American just got a free 128GB flash drive while you paid \u00a34.50 for a meal deal",
+  "KEV UPDATE: Last RTX 5090 in Britain is currently supporting a wobbly desk leg in Milton Keynes",
+  "WEATHER WARNING: Light drizzle in Swindon \u2014 in-store queues delayed indefinitely"
 ];
 
 const ICONS = {
@@ -88,6 +95,21 @@ const ICONS = {
       <rect x="38" y="24" width="84" height="52" rx="3" fill="#146c2e" stroke="#0b3d19" stroke-width="2"/>
       <rect x="66" y="38" width="22" height="22" fill="#adb5bd" stroke="#212529"/>
       <rect x="44" y="28" width="42" height="6" fill="#ffd100"/>
+    </svg>`,
+  ram: `
+    <svg viewBox="0 0 160 100" aria-hidden="true">
+      <rect x="26" y="32" width="108" height="16" fill="#212529" stroke="#000" stroke-width="2"/>
+      <rect x="26" y="54" width="108" height="16" fill="#212529" stroke="#000" stroke-width="2"/>
+      <rect x="30" y="28" width="100" height="4" fill="#ff006e"/>
+      <rect x="30" y="50" width="100" height="4" fill="#3a86ff"/>
+    </svg>`,
+  printer: `
+    <svg viewBox="0 0 160 100" aria-hidden="true">
+      <rect x="34" y="76" width="92" height="12" fill="#495057" stroke="#212529" stroke-width="2"/>
+      <rect x="46" y="14" width="8" height="62" fill="#adb5bd" stroke="#212529" stroke-width="1.5"/>
+      <rect x="106" y="14" width="8" height="62" fill="#adb5bd" stroke="#212529" stroke-width="1.5"/>
+      <rect x="44" y="14" width="72" height="8" fill="#343a40"/>
+      <rect x="70" y="36" width="20" height="18" fill="#cc1417"/>
     </svg>`
 };
 
@@ -98,11 +120,7 @@ const PARODY_ITEMS = [
     ribbon: "US ONLY LOL",
     icon: "bundle",
     title: "Ryzen 7 9800X3D + Motherboard + 32GB RAM Bundle",
-    specs: [
-      "Costs £320 in Ohio, £740 in the UK",
-      "Includes complimentary American smugness",
-      "Requires 1x valid US zip code"
-    ],
+    specs: ["Costs £320 in Ohio, £740 in the UK", "Includes complimentary American smugness", "Requires 1x valid US zip code"],
     note: "Available exclusively in-store in 19 US states. Not available in Basingstoke.",
     price: "£320.00*",
     numPrice: 320,
@@ -116,11 +134,7 @@ const PARODY_ITEMS = [
     ribbon: "1 IN STOCK (IN OHIO)",
     icon: "gpu",
     title: "NVIDIA RTX 5090 Founders Edition",
-    specs: [
-      "Doubles as a central heating radiator",
-      "Draws more power than a kettle + toaster",
-      "Scalpers already queued outside your house"
-    ],
+    specs: ["Doubles as a central heating radiator", "Draws more power than a kettle + toaster", "Scalpers already queued outside your house"],
     note: "Currently being guarded by a bloke named Kev in Milton Keynes.",
     price: "£1,999.99",
     numPrice: 1999.99,
@@ -134,11 +148,7 @@ const PARODY_ITEMS = [
     ribbon: "FREE*",
     icon: "usb",
     title: "The Legendary Free 128GB Flash Drive",
-    specs: [
-      "USB 2.0 speeds (transferring 1 movie takes 3 days)",
-      "Costs £0.00 with coupon",
-      "Requires walking through 4km of phone cases"
-    ],
+    specs: ["USB 2.0 speeds (transferring 1 movie takes 3 days)", "Costs £0.00 with coupon", "Requires walking through 4km of phone cases"],
     note: "Americans get one of these every Tuesday. Brits get nothing.",
     price: "£0.00",
     numPrice: 0,
@@ -152,11 +162,7 @@ const PARODY_ITEMS = [
     ribbon: "BS 1363",
     icon: "kettle",
     title: "850W PSU (With Genuine British Kettle Lead)",
-    specs: [
-      "3-pin plug with an actual fuse inside",
-      "Safe enough to boil tea next to",
-      "Does not explode when you flip the wall switch"
-    ],
+    specs: ["3-pin plug with an actual fuse inside", "Safe enough to boil tea next to", "Does not explode when you flip the wall switch"],
     note: "Our one competitive advantage over US power outlets.",
     price: "£89.99",
     numPrice: 89.99,
@@ -170,11 +176,7 @@ const PARODY_ITEMS = [
     ribbon: "ACTUALLY EXISTS",
     icon: "cooler",
     title: "Thermalright Peerless Assassin 120 SE",
-    specs: [
-      "The only PC part that is reasonably priced in the UK",
-      "Two giant lumps of aluminium",
-      "Outlives the heat death of the universe"
-    ],
+    specs: ["The only PC part reasonably priced in the UK", "Two giant lumps of aluminium", "Outlives the heat death of the universe"],
     note: "Honestly just buy this from somewhere real, it's great.",
     price: "£29.99",
     numPrice: 29.99,
@@ -188,11 +190,7 @@ const PARODY_ITEMS = [
     ribbon: "YELLOW STICKER",
     icon: "cable",
     title: "5-Metre DisplayPort Cable (Slightly Sticky)",
-    specs: [
-      "Found behind a fridge in Slough",
-      "Coiled with a Tesco bag tie",
-      "Supports 1080p 60Hz if you wiggle it"
-    ],
+    specs: ["Found behind a fridge in Slough", "Coiled with a Tesco bag tie", "Supports 1080p 60Hz if you wiggle it"],
     note: "Reduced to clear. No refunds. No eye contact at checkout.",
     price: "£2.50",
     numPrice: 2.5,
@@ -202,15 +200,11 @@ const PARODY_ITEMS = [
   },
   {
     id: "bawls",
-    category: "clearance",
+    category: "accessories",
     ribbon: "WARM",
     icon: "can",
     title: "Bawls Guarana Energy Drink (1 Can, Room Temp)",
-    specs: [
-      "Placed at eye level in the checkout maze",
-      "Tastes like blue",
-      "Best before: March 2023"
-    ],
+    specs: ["Placed at eye level in the checkout maze", "Tastes like blue", "Best before: March 2023"],
     note: "The true reason anyone leaves Micro Center £80 over budget.",
     price: "£4.99",
     numPrice: 4.99,
@@ -224,11 +218,7 @@ const PARODY_ITEMS = [
     ribbon: "TOASTY",
     icon: "cpu",
     title: "Intel Core i9-14900K (Pre-Degraded)",
-    specs: [
-      "Draws 320W while idling in Notepad",
-      "Great for drying damp socks in winter",
-      "Microcode update applied in spirit"
-    ],
+    specs: ["Draws 320W while idling in Notepad", "Great for drying damp socks in winter", "Microcode update applied in spirit"],
     note: "Pairs wonderfully with a 360mm radiator and prayers.",
     price: "£399.99",
     numPrice: 399.99,
@@ -242,11 +232,7 @@ const PARODY_ITEMS = [
     ribbon: "AS-IS",
     icon: "mobo",
     title: "ASUS ROG Strix Z790 (Only 2 Bent Pins)",
-    specs: [
-      "Missing I/O shield, box, and dignity",
-      "Probably ground pins anyway",
-      "Smells faintly of Monster Energy"
-    ],
+    specs: ["Missing I/O shield, box, and dignity", "Probably ground pins anyway", "Smells faintly of Monster Energy"],
     note: "Open box clearance. Please do not cry at the returns desk.",
     price: "£112.49",
     numPrice: 112.49,
@@ -260,11 +246,7 @@ const PARODY_ITEMS = [
     ribbon: "MADE IN WALES",
     icon: "pi",
     title: "Raspberry Pi 5 8GB (Pencoed's Finest)",
-    specs: [
-      "The one piece of silicon we actually build here",
-      "Limit 1 per customer, 0 per scalper",
-      "Runs Pi-hole and mild regret"
-    ],
+    specs: ["The one piece of silicon we actually build here", "Limit 1 per customer, 0 per scalper", "Runs Pi-hole and mild regret"],
     note: "Proudly manufactured in South Wales. Take that, Ohio.",
     price: "£74.99",
     numPrice: 74.99,
@@ -274,15 +256,11 @@ const PARODY_ITEMS = [
   },
   {
     id: "sata",
-    category: "clearance",
+    category: "accessories",
     ribbon: "LOOSE",
     icon: "cable",
     title: "24-Pack of Red SATA III Cables",
-    specs: [
-      "Harvested from 24 separate customer builds",
-      "Nobody uses 2.5-inch drives anymore",
-      "Great for tying up tomato plants"
-    ],
+    specs: ["Harvested from 24 separate customer builds", "Nobody uses 2.5-inch drives anymore", "Great for tying up tomato plants"],
     note: "Found in a cardboard box under till 4.",
     price: "£1.99",
     numPrice: 1.99,
@@ -296,19 +274,87 @@ const PARODY_ITEMS = [
     ribbon: "8GB VRAM",
     icon: "gpu",
     title: "RTX 4060 8GB (Pre-Built Pull, Carrier Bag Edition)",
-    specs: [
-      "Wrapped in an ASDA Bag for Life",
-      "Zero warranty, 100% vibes",
-      "Still £279 somehow"
-    ],
+    specs: ["Wrapped in an ASDA Bag for Life", "Zero warranty, 100% vibes", "Still £279 somehow"],
     note: "Pulled from an office PC that was briefly used for crypto.",
     price: "£279.99",
     numPrice: 279.99,
     priceSub: "Carrier bag: +30p",
     btnText: "Inspect ASDA Bag",
     reaction: "The bag has a hole in it, much like 8GB VRAM at 1440p."
+  },
+  {
+    id: "bambu",
+    category: "clearance",
+    ribbon: "DAMP BOX",
+    icon: "printer",
+    title: "Bambu Lab A1 Mini (Returned From Conservatory)",
+    specs: ["Includes half a spool of beige PLA", "Box chewed by an angry XL Bully", "Prints Benchy in 18 minutes"],
+    note: "Returned because customer's conservatory got too humid.",
+    price: "£149.99",
+    numPrice: 149.99,
+    priceSub: "Filament may be soggy",
+    btnText: "Check Humidity",
+    reaction: "92% humidity. Classic British conservatory."
+  },
+  {
+    id: "rgb-ram",
+    category: "bundles",
+    ribbon: "FREE WITH CPU*",
+    icon: "ram",
+    title: "32GB DDR5-6000 RGB (*Free in America Only)",
+    specs: ["Unicorns vomit inside your PC case", "Americans get it tossed in the bag free", "Brits pay £115 plus delivery"],
+    note: "Watching YouTubers get free RAM with bundles hurts deeply.",
+    price: "£115.00",
+    numPrice: 115,
+    priceSub: "Free if you live in Dallas",
+    btnText: "Envy Texas",
+    reaction: "Envy level increased by 15%."
+  },
+  {
+    id: "scart",
+    category: "accessories",
+    ribbon: "VINTAGE",
+    icon: "cable",
+    title: "Gold-Plated SCART to HDMI Converter (Unproven)",
+    specs: ["For hooking a PS2 to an OLED TV", "Gets hotter than the sun", "Requires 5V USB brick not included"],
+    note: "Guaranteed to output 480i in glorious stretched 16:9.",
+    price: "£12.99",
+    numPrice: 12.99,
+    priceSub: "Found next to the blank DVDs",
+    btnText: "Question Why We Stock This",
+    reaction: "Even Kev doesn't know why this has a SKU."
+  },
+  {
+    id: "greggs-paste",
+    category: "uk",
+    ribbon: "LIMITED",
+    icon: "cooler",
+    title: "Thermal Grizzly Steak-Bake Edition Paste (1g)",
+    specs: ["Conductivity: 12.5 W/mK (flaky)", "Smells faintly of puff pastry at 80°C", "Includes tiny plastic spreader"],
+    note: "Warning: attracts seagulls if you open your side panel outdoors.",
+    price: "£7.99",
+    numPrice: 7.99,
+    priceSub: "Not actually edible",
+    btnText: "Apply Pea-Sized Blob",
+    reaction: "Applied. CPU idle temp is 34°C and your room smells like Greggs."
   }
 ];
+
+const WHEEL_FINDS = [
+  { badge: "£3.99", text: "1x Single M.2 Screw (Dropped behind the radiator)" },
+  { badge: "£1.50", text: "Half a tube of crusty MX-4 thermal paste from 2018" },
+  { badge: "£0.50", text: "Windows Vista Home Basic OEM DVD (Scratched)" },
+  { badge: "£4.00", text: "An I/O shield for a motherboard you do not own" },
+  { badge: "£2.00", text: "120mm Molex fan (Loud as a Dyson vacuum)" },
+  { badge: "FREE", text: "A 2017 Micro Center receipt someone left in a trolley" }
+];
+
+const KEV_REPLIES = {
+  manchester: "Manchester? Mate, we haven't even got planning permission for a shed in Slough yet.",
+  pins: "If there's only 2 bent pins, just squint and drop the CPU in anyway. 50/50 it posts.",
+  pricematch: "Yeah we price match Currys—if their price is higher, we'll happily charge you more.",
+  usb: "Free USB stick? Only valid if you walk past 400 metres of phone cases in Ohio, pal."
+};
 
 const SIM_STEPS = {
   drive: {
@@ -354,6 +400,7 @@ let currentCategory = "all";
 let currentSearch = "";
 let currentSort = "featured";
 let excuseIdx = 0;
+let tickerIdx = 0;
 let countdownSec = 86399;
 const foundEndings = new Set();
 
@@ -375,10 +422,17 @@ const simTextEl = document.getElementById("sim-text");
 const simActionsEl = document.getElementById("sim-actions");
 const simEndingsEl = document.getElementById("sim-endings");
 const countdownEl = document.getElementById("countdown-timer");
+const tickerTextEl = document.getElementById("ticker-text");
 const calcCpu = document.getElementById("calc-cpu");
 const calcGpu = document.getElementById("calc-gpu");
 const calcCase = document.getElementById("calc-case");
+const calcPsu = document.getElementById("calc-psu");
 const builderResultEl = document.getElementById("builder-result");
+const kevChatEl = document.getElementById("kev-chat");
+const kevForm = document.getElementById("kev-form");
+const kevInput = document.getElementById("kev-input");
+const spinWheelBtn = document.getElementById("spin-wheel-btn");
+const wheelDisplayEl = document.getElementById("wheel-display");
 
 function addTear() {
   tears += 1;
@@ -393,24 +447,42 @@ function updateCountdown() {
   countdownEl.textContent = `73y 11m 29d ${h}:${m}:${s}`;
 }
 
+function rotateTicker() {
+  tickerIdx = (tickerIdx + 1) % TICKER_MESSAGES.length;
+  tickerTextEl.textContent = TICKER_MESSAGES[tickerIdx];
+}
+
 function updateBuilder() {
   const [cpuUs, cpuUk] = calcCpu.value.split(",").map(Number);
   const [gpuUs, gpuUk] = calcGpu.value.split(",").map(Number);
   const [caseUs, caseUk] = calcCase.value.split(",").map(Number);
+  const [psuUs, psuUk] = calcPsu.value.split(",").map(Number);
 
-  const totalUsUsd = cpuUs + gpuUs + caseUs;
+  const totalUsUsd = cpuUs + gpuUs + caseUs + psuUs;
   const totalUsGbp = Math.round(totalUsUsd * 0.79);
-  const totalUk = cpuUk + gpuUk + caseUk;
+  const totalUk = cpuUk + gpuUk + caseUk + psuUk;
   const diff = totalUk - totalUsGbp;
   const greggs = Math.max(1, Math.round(diff / 1.25));
 
   builderResultEl.innerHTML = `
     <div class="builder-row"><span>US Micro Center Total:</span><strong>$${totalUsUsd.toLocaleString("en-US")} (~£${totalUsGbp})</strong></div>
     <div class="builder-row"><span>UK Retailer Total (inc. VAT &amp; Sadness):</span><strong>£${totalUk.toLocaleString("en-GB")}</strong></div>
+    <div class="builder-row"><span>Estimated HMRC Tears Collected:</span><strong>£${Math.round(totalUk / 6)}</strong></div>
     <div class="builder-diff">
       <strong>Island Tax Penalty:</strong> £${diff} extra — equivalent to <strong>${greggs} Greggs sausage rolls</strong>.
     </div>
   `;
+}
+
+function appendKevMsg(author, text, isUser = false) {
+  const div = document.createElement("div");
+  div.className = isUser ? "kev-msg kev-user" : "kev-msg";
+  const strong = document.createElement("strong");
+  strong.textContent = author + ": ";
+  div.appendChild(strong);
+  div.appendChild(document.createTextNode(text));
+  kevChatEl.appendChild(div);
+  kevChatEl.scrollTop = kevChatEl.scrollHeight;
 }
 
 function renderProducts() {
@@ -512,6 +584,39 @@ productGrid.addEventListener("click", (e) => {
   addTear();
 });
 
+document.querySelectorAll(".kev-q").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    appendKevMsg("You", btn.textContent, true);
+    appendKevMsg("Kev", KEV_REPLIES[btn.dataset.q]);
+  });
+});
+
+kevForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const val = kevInput.value.trim();
+  if (!val) return;
+  appendKevMsg("You", val, true);
+  kevInput.value = "";
+  const lower = val.toLowerCase();
+  let reply = "Look mate, I'm on my tea break. Have you tried turning Slough off and on again?";
+  if (lower.includes("5090") || lower.includes("gpu")) {
+    reply = "Still zero in stock. Unless you count the one holding my shed door open.";
+  } else if (lower.includes("open") || lower.includes("store")) {
+    reply = "Check back in 2099. Bring an umbrella.";
+  } else if (lower.includes("refund") || lower.includes("return")) {
+    reply = "No refunds. Read the yellow sticker.";
+  }
+  appendKevMsg("Kev", reply);
+});
+
+spinWheelBtn.addEventListener("click", () => {
+  const pick = WHEEL_FINDS[Math.floor(Math.random() * WHEEL_FINDS.length)];
+  wheelDisplayEl.innerHTML = `
+    <span class="wheel-badge">${pick.badge}</span>
+    <strong>${pick.text}</strong>
+  `;
+});
+
 simActionsEl.addEventListener("click", (e) => {
   const btn = e.target.closest("button[data-step]");
   if (!btn) return;
@@ -530,9 +635,10 @@ simActionsEl.addEventListener("click", (e) => {
     .join("");
 });
 
-[calcCpu, calcGpu, calcCase].forEach((el) => el.addEventListener("change", updateBuilder));
+[calcCpu, calcGpu, calcCase, calcPsu].forEach((el) => el.addEventListener("change", updateBuilder));
 
 // Init
 renderProducts();
 updateBuilder();
 setInterval(updateCountdown, 1000);
+setInterval(rotateTicker, 6000);
