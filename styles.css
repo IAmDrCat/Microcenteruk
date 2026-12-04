@@ -921,6 +921,11 @@ a:hover {
   border-color: #c5dcf2;
 }
 
+.kev-typing {
+  font-style: italic;
+  color: var(--muted);
+}
+
 .kev-prompts {
   display: flex;
   flex-wrap: wrap;

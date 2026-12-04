@@ -246,21 +246,21 @@
         <section class="widget-card" id="ask-kev">
           <div class="section-header-bar">
             <h2>Ask Kev (Customer Disservice)</h2>
-            <span class="section-tag">OFFLINE</span>
+            <span class="section-tag">1B BRAINPOWER</span>
           </div>
           <div class="kev-body">
             <div class="kev-chat" id="kev-chat">
               <div class="kev-msg"><strong>Kev (Milton Keynes):</strong> Alright mate. Don't ask about the 5090, I'm using it to hold my door open.</div>
             </div>
             <div class="kev-prompts">
-              <button type="button" class="btn-small kev-q" data-q="manchester">Opening in Manchester?</button>
-              <button type="button" class="btn-small kev-q" data-q="pins">Bent motherboard pins?</button>
-              <button type="button" class="btn-small kev-q" data-q="pricematch">Do you price match?</button>
-              <button type="button" class="btn-small kev-q" data-q="usb">Where's my free USB?</button>
+              <button type="button" class="btn-small kev-q" data-q="Opening in Manchester?">Opening in Manchester?</button>
+              <button type="button" class="btn-small kev-q" data-q="Can I return a bent-pin motherboard?">Bent motherboard pins?</button>
+              <button type="button" class="btn-small kev-q" data-q="Do you price match Scan or Currys?">Do you price match?</button>
+              <button type="button" class="btn-small kev-q" data-q="Where is my free 128GB USB stick?">Where's my free USB?</button>
             </div>
             <form class="kev-form" id="kev-form">
-              <input type="text" id="kev-input" placeholder="Type a complaint to Kev..." aria-label="Ask Kev">
-              <button type="submit" class="btn-primary">Send</button>
+              <input type="text" id="kev-input" maxlength="280" placeholder="Ask Kev anything (he only has 1B parameters)..." aria-label="Ask Kev">
+              <button type="submit" class="btn-primary" id="kev-send-btn">Send</button>
             </form>
           </div>
         </section>
@@ -512,6 +512,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

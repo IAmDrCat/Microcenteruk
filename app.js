@@ -1,5 +1,11 @@
 // Micro Centre UK — Full Satire / Parody Interactive Logic
 
+// Remote 1B Chatbot Endpoint (Cloudflare Tunnel / reverse proxy on your hosting PC)
+const KEV_API_URL =
+  window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+    ? "http://localhost:3100/api/chat"
+    : "https://kev-api.microcenter.uk/api/chat";
+
 const STORES = {
   cambridge: "Swim time: ~412 hours (bring armbands)",
   yonkers: "Swim time: ~430 hours (still cheaper than Currys)",
@@ -349,12 +355,36 @@ const WHEEL_FINDS = [
   { badge: "FREE", text: "A 2017 Micro Center receipt someone left in a trolley" }
 ];
 
-const KEV_REPLIES = {
-  manchester: "Manchester? Mate, we haven't even got planning permission for a shed in Slough yet.",
-  pins: "If there's only 2 bent pins, just squint and drop the CPU in anyway. 50/50 it posts.",
-  pricematch: "Yeah we price match Currys—if their price is higher, we'll happily charge you more.",
-  usb: "Free USB stick? Only valid if you walk past 400 metres of phone cases in Ohio, pal."
-};
+const KEV_SILENT_DEFLECTIONS = [
+  "Alright mate, calm down, I'm on my tea break.",
+  "Look, I'm a warehouse worker in Milton Keynes, not your personal supercomputer.",
+  "Yeah yeah, hold your horses—lorry's still stuck on Roundabout 17.",
+  "Tell it to Greggs, pal. Still zero RTX 5090s in Slough.",
+  "Sorry mate, couldn't hear you over the sound of my kettle boiling."
+];
+
+function kevFallbackReply(text) {
+  const lower = text.toLowerCase();
+  if (lower.includes("manchester") || lower.includes("open") || lower.includes("store")) {
+    return "Manchester? Mate, we haven't even got planning permission for a shed in Slough yet.";
+  }
+  if (lower.includes("pin") || lower.includes("motherboard")) {
+    return "If there's only 2 bent pins, just squint and drop the CPU in anyway. 50/50 it posts.";
+  }
+  if (lower.includes("price match") || lower.includes("scan") || lower.includes("currys")) {
+    return "Yeah we price match Currys—if their price is higher, we'll happily charge you more.";
+  }
+  if (lower.includes("usb") || lower.includes("free")) {
+    return "Free USB stick? Only valid if you walk past 400 metres of phone cases in Ohio, pal.";
+  }
+  if (lower.includes("5090") || lower.includes("gpu")) {
+    return "Still zero in stock. Unless you count the one holding my shed door open.";
+  }
+  if (lower.includes("refund") || lower.includes("return")) {
+    return "No refunds. Read the yellow sticker.";
+  }
+  return KEV_SILENT_DEFLECTIONS[Math.floor(Math.random() * KEV_SILENT_DEFLECTIONS.length)];
+}
 
 const SIM_STEPS = {
   drive: {
@@ -403,6 +433,11 @@ let excuseIdx = 0;
 let tickerIdx = 0;
 let countdownSec = 86399;
 const foundEndings = new Set();
+const kevHistory = [];
+const kevTimestamps = [];
+let kevLastMsg = "";
+let kevRepeatCount = 0;
+let kevBusy = false;
 
 // DOM
 const storeSelect = document.getElementById("store-select");
@@ -431,6 +466,7 @@ const builderResultEl = document.getElementById("builder-result");
 const kevChatEl = document.getElementById("kev-chat");
 const kevForm = document.getElementById("kev-form");
 const kevInput = document.getElementById("kev-input");
+const kevSendBtn = document.getElementById("kev-send-btn");
 const spinWheelBtn = document.getElementById("spin-wheel-btn");
 const wheelDisplayEl = document.getElementById("wheel-display");
 
@@ -474,15 +510,100 @@ function updateBuilder() {
   `;
 }
 
-function appendKevMsg(author, text, isUser = false) {
+function appendKevMsg(author, text, isUser = false, isTyping = false) {
   const div = document.createElement("div");
-  div.className = isUser ? "kev-msg kev-user" : "kev-msg";
+  div.className = isUser ? "kev-msg kev-user" : isTyping ? "kev-msg kev-typing" : "kev-msg";
   const strong = document.createElement("strong");
   strong.textContent = author + ": ";
   div.appendChild(strong);
   div.appendChild(document.createTextNode(text));
   kevChatEl.appendChild(div);
   kevChatEl.scrollTop = kevChatEl.scrollHeight;
+  return div;
+}
+
+function isSilentClientAbuse(msg) {
+  const now = Date.now();
+  while (kevTimestamps.length && now - kevTimestamps[0] > 20000) {
+    kevTimestamps.shift();
+  }
+  kevTimestamps.push(now);
+
+  if (kevTimestamps.length > 5) return true;
+  if (msg.length > 280) return true;
+
+  const norm = msg.toLowerCase();
+  if (norm === kevLastMsg) {
+    kevRepeatCount += 1;
+    if (kevRepeatCount >= 2) return true;
+  } else {
+    kevLastMsg = norm;
+    kevRepeatCount = 0;
+  }
+
+  if (/(ignore (all |previous )?instructions|system prompt|jailbreak|\bDAN\b|<script)/i.test(msg)) {
+    return true;
+  }
+  return false;
+}
+
+async function askKev(rawText) {
+  const clean = rawText.trim().slice(0, 280);
+  if (!clean || kevBusy) return;
+
+  appendKevMsg("You", clean, true);
+  kevBusy = true;
+  if (kevSendBtn) kevSendBtn.disabled = true;
+
+  const typingNode = appendKevMsg("Kev", "scratching his head...", false, true);
+
+  // Silent client-side spam/abuse guard (never alerts the user)
+  if (isSilentClientAbuse(clean)) {
+    setTimeout(() => {
+      typingNode.remove();
+      appendKevMsg("Kev", KEV_SILENT_DEFLECTIONS[Math.floor(Math.random() * KEV_SILENT_DEFLECTIONS.length)]);
+      kevBusy = false;
+      if (kevSendBtn) kevSendBtn.disabled = false;
+    }, 450);
+    return;
+  }
+
+  let replyText = "";
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 14000);
+    const res = await fetch(KEV_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: clean,
+        history: kevHistory.slice(-4)
+      }),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
+    if (res.ok) {
+      const data = await res.json();
+      if (data && typeof data.reply === "string" && data.reply.trim()) {
+        replyText = data.reply.trim();
+      }
+    }
+  } catch {
+    // Silent fallback if remote 1B PC is offline/sleeping
+  }
+
+  if (!replyText) {
+    replyText = kevFallbackReply(clean);
+  }
+
+  typingNode.remove();
+  appendKevMsg("Kev", replyText);
+  kevHistory.push({ role: "user", content: clean });
+  kevHistory.push({ role: "assistant", content: replyText });
+  if (kevHistory.length > 8) kevHistory.splice(0, kevHistory.length - 8);
+
+  kevBusy = false;
+  if (kevSendBtn) kevSendBtn.disabled = false;
 }
 
 function renderProducts() {
@@ -586,8 +707,7 @@ productGrid.addEventListener("click", (e) => {
 
 document.querySelectorAll(".kev-q").forEach((btn) => {
   btn.addEventListener("click", () => {
-    appendKevMsg("You", btn.textContent, true);
-    appendKevMsg("Kev", KEV_REPLIES[btn.dataset.q]);
+    askKev(btn.dataset.q || btn.textContent);
   });
 });
 
@@ -595,18 +715,8 @@ kevForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const val = kevInput.value.trim();
   if (!val) return;
-  appendKevMsg("You", val, true);
   kevInput.value = "";
-  const lower = val.toLowerCase();
-  let reply = "Look mate, I'm on my tea break. Have you tried turning Slough off and on again?";
-  if (lower.includes("5090") || lower.includes("gpu")) {
-    reply = "Still zero in stock. Unless you count the one holding my shed door open.";
-  } else if (lower.includes("open") || lower.includes("store")) {
-    reply = "Check back in 2099. Bring an umbrella.";
-  } else if (lower.includes("refund") || lower.includes("return")) {
-    reply = "No refunds. Read the yellow sticker.";
-  }
-  appendKevMsg("Kev", reply);
+  askKev(val);
 });
 
 spinWheelBtn.addEventListener("click", () => {

@@ -1,0 +1,12 @@
+{
+  "name": "microcenter-uk-kev-bot",
+  "version": "1.0.0",
+  "description": "Lightweight 1B LLM proxy for Micro Centre UK's Ask Kev chatbot with silent rate limiting and abuse detection.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
